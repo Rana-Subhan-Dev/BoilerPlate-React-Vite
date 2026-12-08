@@ -1,11 +1,11 @@
+import App from './App';
 import { Home } from './pages/home';
 import { createBrowserRouter } from 'react-router-dom';
 import { routePaths } from './constants/paths';
 
-export const routes = createBrowserRouter([
+export const router = createBrowserRouter([
   {
-    path: routePaths.Home,
-    element: <Home />,
+    element: <App />,
     children: [
       {
         path: routePaths.Home,

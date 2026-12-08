@@ -22,7 +22,7 @@ export const useCurrentTime = () => {
     return () => {
       clearInterval(interval);
     };
-  });
+  }, []);
 
   return time;
 };

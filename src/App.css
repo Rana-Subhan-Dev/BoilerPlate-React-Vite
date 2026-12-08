@@ -1,3 +1,10 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --color-black: #000;
+  --color-white: #fff;
+  --color-purple: #BF5AF2;
+  --color-yellow: #FFD60A;
+  --color-blue: #0A84FF;
+  --color-cyan: #64D2FF;
+}

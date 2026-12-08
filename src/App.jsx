@@ -1,13 +1,11 @@
 import './App.css';
 
-import { Route, Routes } from 'react-router-dom';
+import { Outlet } from 'react-router-dom';
 import { ThemeProvider, createGlobalStyle } from 'styled-components';
 
 import { Content } from './layouts/content';
 import { Footer } from './layouts/footer';
 import { Header } from './layouts/header';
-import { Home } from './pages/home';
-import { routePaths } from './constants/paths';
 import { useThemeChooser } from './contexts/theme-chooser';
 
 export const GlobalStyles = createGlobalStyle`
@@ -18,22 +16,19 @@ export const GlobalStyles = createGlobalStyle`
     transition: all 0.50s linear;
   }
   `;
-//`https://media.istockphoto.com/id/481981792/photo/empty-beer-bottle.jpg?s=612x612&w=0&k=20&c=tJykifFBqh6V9xexlwLgeuGnxjlQ0dAw6jjzHmbQG5Y=`
 
 function App() {
   const { themeConfig } = useThemeChooser();
-  return (<>
+  return (
     <ThemeProvider theme={themeConfig}>
       <GlobalStyles />
       <Header />
       <Content>
-        <Routes>
-          <Route path={routePaths.Home} element={<Home />} />
-        </Routes>
+        <Outlet />
       </Content>
       <Footer />
-     </ThemeProvider>
-  </>);
+    </ThemeProvider>
+  );
 }
 
 export default App;
